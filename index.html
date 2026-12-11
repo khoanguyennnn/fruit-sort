@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Picnic Trái Cây 3D</title>
+<title>Fruit Sort</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -186,7 +186,7 @@
   <div id="fly"></div>
   <div class="hud" id="hud">
     <div class="row">
-      <div class="stall" id="stall"><img id="stallImg" src="assets/food/strawberry.svg" alt=""><div><b id="stallB">Picnic Trái Cây</b><small id="stallLv">Màn 1</small></div></div>
+      <div class="stall" id="stall"><img id="stallImg" src="assets/food/strawberry.svg" alt=""><div><b id="stallB">Fruit Sort</b><small id="stallLv">Màn 1</small></div></div>
       <div class="sign" id="scoreBox"><b id="score">0</b><div class="meta"><div class="bar" id="bestBar"><i id="bestFill"></i></div><span id="bestTxt">Kỷ lục 0</span></div><span class="combo" id="combo">x2</span></div>
       <button class="ibtn" id="homeBtn" type="button" aria-label="Về menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></button>
       <button class="ibtn" id="restartBtn" type="button" aria-label="Chơi lại"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></button>
@@ -218,7 +218,7 @@
   </div>
   <div id="lvModal" class="hidden"><div class="panel" id="lvPanel"></div></div>
   <div id="menu" class="hidden">
-    <div class="mtitle"><b>Picnic Trái Cây</b><small>Xếp sọt trái cây trên khăn picnic</small></div>
+    <div class="mtitle"><b>Fruit Sort</b><small>Xếp sọt trái cây trên khăn picnic</small></div>
     <div class="mrow">
       <button class="btn-main" id="mEndless" type="button">Vô tận<small id="mEndBest">Kỷ lục 0</small></button>
       <button class="ibtn" id="muteBtn" type="button" aria-label="Âm thanh" style="width:56px;height:56px"></button>
@@ -268,7 +268,7 @@ const INFO = {
 };
 const SHOPS = {
   bakery: { name: 'Tiệm Bánh', icon: 'croissant', mat: 'porcelain', frame: '#E9C6A1', items: ['mac', 'sho', 'don', 'cro', 'pud'] },
-  fruit:  { name: 'Picnic Trái Cây', icon: 'strawberry', mat: 'crate', frame: '#C98F55', items: ['stw', 'avo', 'ora', 'gra', 'ban'] },
+  fruit:  { name: 'Fruit Sort', icon: 'strawberry', mat: 'crate', frame: '#C98F55', items: ['stw', 'avo', 'ora', 'gra', 'ban'] },
   bento:  { name: 'Hộp Bento', icon: 'onigiri', mat: 'lacquer', frame: '#E3D3B8', items: ['nig', 'oni', 'tem', 'tam', 'dan'] },
 };
 const SHOP_ORDER = ['bakery', 'fruit', 'bento'];
@@ -1334,72 +1334,72 @@ const TUT_DEF = { name: 'Hướng dẫn', tutorial: true, types: 'DCN', gen: 'ea
   ] };
 const LEVEL_DEFS = [
   // ---- Cơ bản ----
-  { name: 'Bày khăn', types: 'DCN', gen: 'easy', budget: 16, goals: [], tip: 'Gộp trái cùng loại để thu sọt. Đạt đủ điểm trước khi hết sọt.', tipIcon: 'fruit',
+  { name: 'Bày khăn', types: 'DCN', gen: 'easy', budget: 16, target: [1350, 2450, 2750], goals: [], tip: 'Gộp trái cùng loại để thu sọt. Đạt đủ điểm trước khi hết sọt.', tipIcon: 'fruit',
     script: [{ s: 'xxx', i: 'DD_' }, { s: 'xx', i: 'D_' }, { s: 'xx', i: 'C_' }] },
-  { name: 'Thêm món', types: 'DCNB', gen: 'easy', budget: 20, goals: [], tip: 'Thu nhiều sọt liền nhau trong một lượt để được COMBO.', tipIcon: 'fruit',
+  { name: 'Thêm món', types: 'DCNB', gen: 'easy', budget: 20, target: [3600, 4550, 5100], goals: [], tip: 'Thu nhiều sọt liền nhau trong một lượt để được COMBO.', tipIcon: 'fruit',
     trays: [{ r: 1, c: 1, s: 'xxx', i: 'NN_' }, { r: 5, c: 4, s: 'xx/xx', i: 'BB__' }] },
   // ---- Thùng gỗ ----
-  { name: 'Thùng gỗ', types: 'DCN', gen: 'easy', budget: 24, goals: [{ k: 'crate' }],
+  { name: 'Thùng gỗ', types: 'DCN', gen: 'easy', budget: 24, target: [3350, 4800, 5400], goals: [{ k: 'crate' }],
     tip: '<b>Thùng gỗ</b> chắn ô. Thu một sọt <b>ngay cạnh</b> thùng để phá thùng.', tipIcon: 'crate',
     board: ['........', '.1....1.', '........', '...11...', '........', '.1....1.', '........', '........'],
     trays: [{ r: 2, c: 1, s: 'xxx', i: 'DD_' }], script: [{ s: 'xx', i: 'D_' }],
     tut: [{ say: '<b>Thùng gỗ</b> chặn ô, không đặt sọt lên được.', focus: [[1, 1], [1, 6], [3, 3], [3, 4], [5, 1], [5, 6]] },
       { say: 'Đặt sọt dâu vào ô sáng: sọt dâu bên trên sẽ được thu, ngay cạnh 2 thùng.', place: { d: 0, r: 3, c: 1 } },
       { say: 'Thu sọt cạnh thùng là <b>phá thùng</b>. Phá hết thùng và đạt đủ điểm để qua màn!' }] },
-  { name: 'Thùng 2 lớp', types: 'DCNB', gen: 'mid', budget: 28, goals: [{ k: 'crate' }],
+  { name: 'Thùng 2 lớp', types: 'DCNB', gen: 'mid', budget: 28, target: [5250, 6450, 7200], goals: [{ k: 'crate' }],
     tip: 'Thùng có <b>đai sắt</b> cần phá nhiều lần: mỗi lần thu sọt bên cạnh gỡ được 1 lớp.', tipIcon: 'crate',
     board: ['........', '..2..2..', '........', '1..11..1', '........', '..2..2..', '........', '........'] },
-  { name: 'Thùng 3 lớp', types: 'DCNB', gen: 'mid', budget: 30, goals: [{ k: 'crate' }],
+  { name: 'Thùng 3 lớp', types: 'DCNB', gen: 'mid', budget: 30, target: [5650, 6850, 7650], goals: [{ k: 'crate' }],
     tip: 'Thùng <b>3 lớp</b> có thêm đai chéo, cần thu sọt bên cạnh 3 lần.', tipIcon: 'crate',
     board: ['........', '.1....1.', '........', '...33...', '........', '........', '.1....1.', '........'] },
   // ---- Đá ----
-  { name: 'Bãi đá', types: 'DCNB', gen: 'mid', budget: 22, goals: [],
+  { name: 'Bãi đá', types: 'DCNB', gen: 'mid', budget: 22, target: [2700, 4250, 4750], goals: [],
     tip: '<b>Đá</b> nằm cố định, không phá được. Xếp sọt quanh đá cho khéo.', tipIcon: 'rock',
     board: ['#......#', '........', '..#..#..', '........', '........', '..#..#..', '........', '#......#'],
     tut: [{ say: '<b>Đá</b> nằm cố định, không phá được. Xếp sọt quanh đá cho khéo nhé!', focus: [[0, 0], [0, 7], [2, 2], [2, 5], [5, 2], [5, 5], [7, 0], [7, 7]] }] },
-  { name: 'Lối hẹp', types: 'DCN', gen: 'mid', budget: 22, goals: [{ k: 'crate' }],
+  { name: 'Lối hẹp', types: 'DCN', gen: 'mid', budget: 22, target: [4100, 5000, 5600], goals: [{ k: 'crate' }],
     board: ['...##...', '...##...', '.1....1.', '##....##', '##....##', '.1....1.', '...##...', '...##...'] },
   // ---- Sọt bọc lưới ----
-  { name: 'Sọt bọc lưới', types: 'DCN', gen: 'easy', budget: 16, goals: [{ k: 'net' }],
+  { name: 'Sọt bọc lưới', types: 'DCN', gen: 'easy', budget: 16, target: [2750, 3850, 4300], goals: [{ k: 'net' }],
     tip: 'Sọt <b>bọc lưới</b> không cho cũng không nhận trái. Thu sọt bên cạnh để rách lưới.', tipIcon: 'net',
     trays: [{ r: 0, c: 0, s: 'xxx', i: 'CC_', net: 1 }, { r: 0, c: 5, s: 'xxx', i: 'DD_', net: 1 }, { r: 7, c: 2, s: 'xxxx', i: 'NN__', net: 1 }, { r: 1, c: 0, s: 'xxx', i: 'DD_' }],
     script: [{ s: 'xx', i: 'D_' }],
     tut: [{ say: 'Sọt <b>bọc lưới</b> không cho cũng không nhận trái.', focus: [[0, 0], [0, 1], [0, 2], [0, 5], [0, 6], [0, 7], [7, 2], [7, 3], [7, 4], [7, 5]] },
       { say: 'Đặt sọt vào ô sáng để thu sọt dâu ngay cạnh sọt lưới.', place: { d: 0, r: 2, c: 0 } },
       { say: 'Lưới rách rồi! Giờ sọt đó gộp như sọt thường.' }] },
-  { name: 'Lưới chồng', types: 'DCNB', gen: 'mid', budget: 18, goals: [{ k: 'net' }],
+  { name: 'Lưới chồng', types: 'DCNB', gen: 'mid', budget: 18, target: [3350, 4450, 5100], goals: [{ k: 'net' }],
     trays: [{ r: 2, c: 2, s: 'xx', i: 'D_', net: 1 }, { r: 2, c: 4, s: 'xx', i: 'C_', net: 1 }, { r: 5, c: 2, s: 'xx', i: 'N_', net: 1 }, { r: 5, c: 4, s: 'xx', i: 'D_', net: 1 }] },
-  { name: 'Lưới và thùng', types: 'DCNB', gen: 'mid', budget: 22, goals: [{ k: 'net' }, { k: 'crate' }],
+  { name: 'Lưới và thùng', types: 'DCNB', gen: 'mid', budget: 22, target: [4800, 5850, 6600], goals: [{ k: 'net' }, { k: 'crate' }],
     board: ['........', '.1....1.', '........', '........', '........', '........', '.1....1.', '........'],
     trays: [{ r: 3, c: 0, s: 'xx/xx', i: 'BB__', net: 1 }, { r: 3, c: 6, s: 'xx/xx', i: 'CC__', net: 1 }, { r: 0, c: 3, s: 'xx', i: 'D_', net: 1 }] },
   // ---- Trái bí ẩn ----
-  { name: 'Túi giấy', types: 'DCN', gen: 'easy', budget: 18, goals: [{ k: 'bag' }],
+  { name: 'Túi giấy', types: 'DCN', gen: 'easy', budget: 18, target: [3400, 4500, 5350], goals: [{ k: 'bag' }],
     tip: '<b>Túi giấy</b> giấu một trái, chưa gộp được. Thu sọt bên cạnh để mở túi.', tipIcon: 'bag',
     trays: [{ r: 1, c: 1, s: 'xxx', i: '?DD_' }, { r: 1, c: 5, s: 'xx/x.', i: '?CC_' }, { r: 5, c: 1, s: 'xxx', i: '?N?N_' }, { r: 6, c: 6, s: 'xx', i: '?D_' }, { r: 2, c: 1, s: 'xxx', i: 'CC_' }],
     script: [{ s: 'xx', i: 'C_' }],
     tut: [{ say: '<b>Túi giấy</b> giấu một trái bên trong, chưa gộp được.', focus: [[1, 1], [1, 5], [5, 1], [5, 2], [6, 6]] },
       { say: 'Đặt sọt vào ô sáng để thu sọt cam ngay cạnh túi.', place: { d: 0, r: 3, c: 1 } },
       { say: 'Túi mở ra! Trái bên trong giờ gộp bình thường.' }] },
-  { name: 'Đoán trái', types: 'DCNB', gen: 'mid', budget: 24, goals: [{ k: 'bag' }],
+  { name: 'Đoán trái', types: 'DCNB', gen: 'mid', budget: 24, target: [5500, 6500, 7300], goals: [{ k: 'bag' }],
     trays: [{ r: 0, c: 0, s: 'xx/xx', i: '?CDD_' }, { r: 0, c: 6, s: 'xx/xx', i: '?N?N__' }, { r: 6, c: 0, s: 'xxx', i: '?BB_' }, { r: 6, c: 5, s: 'xxx', i: '?D?C_' }, { r: 3, c: 3, s: 'xx', i: '?B_' }] },
   // ---- Giỏ trên khăn ----
-  { name: 'Giỏ picnic', types: 'DCN', gen: 'easy', budget: 22, goals: [], baskets: [{ r: 3, c: 3, n: 9 }],
+  { name: 'Giỏ picnic', types: 'DCN', gen: 'easy', budget: 22, target: [2800, 4200, 4850], goals: [], baskets: [{ r: 3, c: 3, n: 9 }],
     tip: '<b>Giỏ mây</b> nhận trái từ sọt được thu <b>ngay cạnh</b> giỏ. Đầy giỏ thì giỏ được mang đi.', tipIcon: 'basket',
     trays: [{ r: 2, c: 3, s: 'xxx', i: 'DD_' }], script: [{ s: 'xx', i: 'D_' }],
     tut: [{ say: '<b>Giỏ picnic</b> nhận trái từ sọt được thu ngay cạnh giỏ (loại nào cũng được).', focus: [[3, 3], [3, 4], [4, 3], [4, 4]] },
       { say: 'Đặt sọt vào ô sáng để thu sọt dâu cạnh giỏ.', place: { d: 0, r: 1, c: 3 } },
       { say: 'Trái bay vào giỏ! Đầy giỏ thì giỏ được mang đi, trả lại chỗ trống.' }] },
-  { name: 'Hai giỏ', types: 'DCNB', gen: 'mid', budget: 28, goals: [], baskets: [{ r: 1, c: 1, n: 9 }, { r: 5, c: 5, n: 9 }] },
+  { name: 'Hai giỏ', types: 'DCNB', gen: 'mid', budget: 28, target: [4800, 6200, 6950], goals: [], baskets: [{ r: 1, c: 1, n: 9 }, { r: 5, c: 5, n: 9 }] },
   // ---- Trái vàng ----
-  { name: 'Trái vàng', types: 'DCN', gen: 'easy', budget: 20, goals: [], g: { goldChance: 0.2 },
+  { name: 'Trái vàng', types: 'DCN', gen: 'easy', budget: 20, target: [3100, 4400, 4950], goals: [], g: { goldChance: 0.2 },
     tip: '<b>Trái vàng</b> gộp như trái thường; thu được sọt có trái vàng cộng thêm ' + GOLD_PTS + ' điểm.', tipIcon: 'gold',
     trays: [{ r: 2, c: 2, s: 'xx', i: '*D_' }],
     tut: [{ say: '<b>Trái vàng</b> gộp như trái thường. Thu được sọt có trái vàng sẽ cộng thêm <b>' + GOLD_PTS + ' điểm</b>!', focus: [[2, 2], [2, 3]] }] },
-  { name: 'Săn vàng', types: 'DCNB', gen: 'mid', budget: 24, goals: [{ k: 'crate' }], g: { goldChance: 0.12 },
+  { name: 'Săn vàng', types: 'DCNB', gen: 'mid', budget: 24, target: [5600, 6650, 7450], goals: [{ k: 'crate' }], g: { goldChance: 0.12 },
     board: ['........', '......1.', '........', '.1......', '......1.', '........', '.1......', '........'],
     trays: [{ r: 0, c: 0, s: 'xxx', i: '*C*C_', net: 1 }, { r: 7, c: 5, s: 'xxx', i: '?D*D_' }] },
   // ---- Tổng hợp ----
-  { name: 'Picnic hỗn hợp', types: 'DCNB', gen: 'mid', budget: 34, goals: [{ k: 'crate' }, { k: 'net' }, { k: 'bag' }],
+  { name: 'Picnic hỗn hợp', types: 'DCNB', gen: 'mid', budget: 34, target: [6450, 7900, 8850], goals: [{ k: 'crate' }, { k: 'net' }, { k: 'bag' }],
     board: ['.......1', '........', '..2.....', '........', '.....#..', '........', '........', '1.......'],
     trays: [{ r: 3, c: 3, s: 'xx', i: '?C_', net: 1 }], baskets: [{ r: 5, c: 1, n: 6 }] },
 ];
@@ -1569,7 +1569,7 @@ function setModeHud() {
   if (lvl) {
     const T = S.target, pos = v => Math.min(100, v / T[2] * 100);
     $('#starTicks').innerHTML = T.map((v, k) => `<b style="left:${pos(v)}%" title="${k + 1}★"></b>`).join('');
-  } else { $('#stallB').textContent = 'Picnic Trái Cây'; }
+  } else { $('#stallB').textContent = 'Fruit Sort'; }
   renderNext();
 }
 function goalView(g) {
